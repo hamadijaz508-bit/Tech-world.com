@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Tech World — Learn. Build. Grow. A technology learning community on WhatsApp.">
+<title>Tech World — Learn. Build. Grow.</title>
+<style>
+:root{
+  --bg:#030705;
+  --bg2:#07100b;
+  --card:#09120d;
+  --green:#20c96b;
+  --green2:#59f59a;
+  --white:#f3f7f4;
+  --muted:#a7b0aa;
+  --line:rgba(32,201,107,.20);
+  --max:1180px;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 75% 18%,rgba(32,201,107,.09),transparent 25%),
+  radial-gradient(circle at 15% 70%,rgba(32,201,107,.05),transparent 28%),
+  var(--bg);
+  color:var(--white);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+
+/* NAV */
+.nav{
+  position:fixed;inset:0 0 auto;z-index:100;
+  height:72px;background:rgba(3,7,5,.78);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  backdrop-filter:blur(16px);
+}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.3px;white-space:nowrap}
+.brand-mark{
+  width:40px;height:40px;border:1px solid var(--green);border-radius:11px;
+  display:grid;place-items:center;color:var(--green);font-weight:900;
+  box-shadow:0 0 22px rgba(32,201,107,.12)
+}
+.brand small{display:block;font-size:9px;font-weight:500;color:#a9b0ab;letter-spacing:.4px;margin-top:2px}
+.brand strong{font-size:17px}.brand strong span{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14px;color:#d1d7d3}
+.nav-links a{position:relative;padding:26px 0}
+.nav-links a:hover,.nav-links a.active{color:var(--green2)}
+.nav-links a.active:after{
+  content:"";position:absolute;left:0;right:0;bottom:15px;height:2px;background:var(--green);border-radius:4px
+}
+.menu{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:20px}
+.join-top{padding:10px 17px!important;border:1px solid var(--green);border-radius:999px;color:white!important}
+.join-top:after{display:none!important}
+.join-top:hover{background:rgba(32,201,107,.12)}
+
+/* HERO */
+.hero{
+  min-height:100svh;
+  padding:110px 0 45px;
+  display:flex;align-items:center;
+  position:relative;isolation:isolate;
+}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  align-items:center;gap:25px;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 13px;border:1px solid rgba(32,201,107,.18);
+  background:rgba(32,201,107,.04);border-radius:999px;
+  color:#d4ded8;font-size:11px;text-transform:uppercase;letter-spacing:1.3px
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 15px var(--green)}
+.hero h1{
+  margin:22px 0 18px;
+  font-size:clamp(58px,7.6vw,96px);
+  line-height:.86;letter-spacing:-5px;
+  max-width:600px
+}
+.hero h1 span{color:var(--green)}
+.hero-copy{max-width:520px;color:var(--muted);font-size:16px;line-height:1.8}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:0 19px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
+  font-weight:800;font-size:13px;transition:.22s ease
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#031008;box-shadow:0 12px 30px rgba(32,201,107,.16)}
+.btn.secondary{background:#080c09}
+.btn.secondary:hover{border-color:var(--green)}
+.hero-visual{
+  min-height:520px;position:relative;display:grid;place-items:center;overflow:hidden;
+}
+.glow{
+  position:absolute;width:430px;height:430px;border-radius:50%;
+  background:radial-gradient(circle,rgba(32,201,107,.16),transparent 68%);
+  filter:blur(5px)
+}
+.holo{
+  position:absolute;width:min(420px,72vw);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(32,201,107,.38);
+  box-shadow:0 0 50px rgba(32,201,107,.08),inset 0 0 40px rgba(32,201,107,.05);
+  transform:rotateX(64deg) rotateZ(-15deg);
+  animation:orbit 13s linear infinite
+}
+.holo.two{width:min(320px,55vw);transform:rotateY(65deg) rotateZ(20deg);animation-duration:17s;animation-direction:reverse}
+.core{
+  width:150px;height:150px;border-radius:50%;position:relative;z-index:2;
+  display:grid;place-items:center;border:1px solid rgba(89,245,154,.75);
+  background:radial-gradient(circle,rgba(32,201,107,.2),rgba(3,7,5,.82) 62%);
+  box-shadow:0 0 65px rgba(32,201,107,.20)
+}
+.core:before{content:"";position:absolute;inset:20px;border:1px dashed rgba(89,245,154,.7);border-radius:50%;animation:spin 7s linear infinite}
+.core-code{font-size:42px;color:var(--green2);font-weight:900;text-shadow:0 0 25px rgba(32,201,107,.5)}
+.node{
+  position:absolute;width:52px;height:52px;border:1px solid rgba(32,201,107,.5);
+  background:rgba(4,12,7,.86);border-radius:15px;display:grid;place-items:center;
+  color:var(--green2);box-shadow:0 0 25px rgba(32,201,107,.12);font-weight:900
+}
+.n1{top:17%;left:13%}.n2{top:22%;right:10%}.n3{bottom:17%;left:22%}.n4{bottom:15%;right:22%}
+.woman{
+  position:absolute;right:-5%;bottom:-30px;width:54%;height:470px;
+  object-fit:cover;object-position:83% 23%;
+  opacity:.58;mix-blend-mode:screen;
+  filter:brightness(.7) saturate(.55) contrast(1.08);
+  -webkit-mask-image:linear-gradient(to left,black 35%,transparent 100%);
+  mask-image:linear-gradient(to left,black 35%,transparent 100%);
+  pointer-events:none
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;
+  border:1px solid rgba(255,255,255,.07);border-radius:18px;background:rgba(8,14,10,.72);overflow:hidden
+}
+.stat{padding:20px 22px;border-right:1px solid rgba(255,255,255,.06)}
+.stat:last-child{border:0}
+.stat b{font-size:25px;color:var(--green);display:block}.stat span{color:#9ca69f;font-size:12px}
+
+/* CONTENT */
+.section{padding:82px 0}
+.section-title{text-align:center;margin-bottom:35px}
+.kicker{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:900}
+.section-title h2{font-size:clamp(32px,4vw,50px);letter-spacing:-2px;margin:8px 0}
+.section-title p{color:var(--muted);max-width:620px;margin:auto;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{
+  min-height:205px;padding:24px;border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  border-radius:18px;transition:.25s
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(32,201,107,.3)}
+.icon{
+  width:48px;height:48px;border:1px solid var(--line);border-radius:13px;
+  display:grid;place-items:center;color:var(--green);font-size:20px;margin-bottom:20px
+}
+.card h3{margin:0 0 9px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+
+.roadmap{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.roadmap:before{content:"";position:absolute;top:29px;left:8%;right:8%;height:1px;background:rgba(32,201,107,.55)}
+.road-step{text-align:center;position:relative;z-index:1}
+.road-icon{
+  width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(32,201,107,.55);background:#071009;color:var(--green);box-shadow:0 0 25px rgba(32,201,107,.08)
+}
+.road-step b{font-size:13px;color:var(--green)}.road-step p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px auto 0;max-width:135px}
+
+.next-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.next-card{
+  min-height:175px;border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(145deg,#09120d,#050806);display:flex;flex-direction:column;justify-content:end
+}
+.next-card .mini{font-size:28px;color:var(--green);margin-bottom:auto}
+.next-card b{font-size:14px}.next-card span{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+.cta{
+  padding:45px 25px;border-radius:24px;border:1px solid var(--line);
+  text-align:center;background:
+  radial-gradient(circle at 15% 50%,rgba(32,201,107,.10),transparent 30%),
+  radial-gradient(circle at 85% 50%,rgba(32,201,107,.10),transparent 30%),#07100b
+}
+.cta h2{font-size:clamp(28px,4vw,44px);margin:8px 0}.cta p{color:var(--muted);margin:0 0 22px}
+
+footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#7f8982;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.green{color:var(--green)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:.65s ease}.reveal.show{opacity:1;transform:none}
+
+@keyframes orbit{to{transform:rotateX(64deg) rotateZ(345deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media(max-width:1000px){
+  .nav-links{gap:16px}.hero-grid{grid-template-columns:1fr}.hero{padding-top:110px}
+  .hero-copy{max-width:650px}.hero-visual{min-height:440px}
+  .cards{grid-template-columns:repeat(2,1fr)}.next-grid{grid-template-columns:repeat(3,1fr)}
+  .roadmap{grid-template-columns:repeat(3,1fr);gap:35px}.roadmap:before{display:none}
+}
+@media(max-width:720px){
+  .container{width:min(100% - 28px,var(--max))}
+  .nav{height:64px}.nav-links{
+    display:none;position:absolute;top:64px;left:0;right:0;padding:14px;
+    background:rgba(3,7,5,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:2px
+  }
+  .nav-links.open{display:flex}.nav-links a{padding:13px 12px}.nav-links a.active:after{display:none}
+  .join-top{text-align:center}.menu{display:block}
+  .hero{min-height:auto;padding:100px 0 35px}.hero h1{font-size:clamp(54px,16vw,76px);letter-spacing:-4px}
+  .hero-visual{min-height:390px;margin-top:15px}.woman{width:65%;height:360px;opacity:.38}
+  .holo{width:300px}.holo.two{width:220px}.core{width:120px;height:120px}
+  .stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid rgba(255,255,255,.06)}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(3){border-bottom:0}.stat:nth-child(4){border-right:0;border-bottom:0}
+  .section{padding:65px 0}.cards{grid-template-columns:1fr}.next-grid{grid-template-columns:1fr 1fr}
+  .roadmap{grid-template-columns:1fr 1fr}.footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:430px){
+  .hero h1{font-size:58px}.buttons .btn{width:100%}
+  .hero-visual{min-height:330px}.woman{height:310px}.node{width:44px;height:44px}
+  .n1{left:3%}.n2{right:3%}.n3{left:10%}.n4{right:10%}
+  .stats{grid-template-columns:1fr 1fr}.stat{padding:16px 12px}.stat b{font-size:21px}
+  .next-grid,.roadmap{grid-template-columns:1fr}.road-step{display:grid;grid-template-columns:58px 1fr;text-align:left;gap:14px;align-items:center}
+  .road-icon{margin:0}.road-step p{margin:4px 0;max-width:none}.roadmap{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="Tech World Home">
+      <div class="brand-mark">&lt;/&gt;</div>
+      <div><strong>TECH <span>WORLD</span></strong><small>Learn · Build · Grow</small></div>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#web">Web Development</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#next">What's Next</a>
+      <a href="#about">About</a>
+      <a class="join-top" href="https://whatsapp.com/channel/0029VbCwxXaDp2Q5aOIMEk2z" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </nav>
+    <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><i class="pulse"></i> Welcome to Tech World</div>
+          <h1>Learn.<br><span>Build.</span><br>Grow<span>.</span></h1>
+          <p class="hero-copy">
+            Tech World is a WhatsApp channel where technology becomes simple, practical and exciting.
+            Learn web development, useful tech skills and discover something new as the journey continues.
+          </p>
+          <div class="buttons">
+            <a class="btn primary" href="https://whatsapp.com/channel/0029VbCwxXaDp2Q5aOIMEk2z" target="_blank" rel="noopener">☘ Join WhatsApp Channel</a>
+            <a class="btn secondary" href="#skills">Explore Skills ↓</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="holo"></div><div class="holo two"></div>
+          <div class="core"><div class="core-code">&lt;/&gt;</div></div>
+          <div class="node n1">⌘</div><div class="node n2">⚡</div>
+          <div class="node n3">◎</div><div class="node n4">✦</div>
+          <img class="woman" src="a_dark_sleek_futuristic_website_homepage_mockup.png" alt="">
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b>1K+</b><span>Learning Community</span></div>
+        <div class="stat"><b>250+</b><span>Lessons & Tutorials</span></div>
+        <div class="stat"><b>20+</b><span>Tech Topics</span></div>
+        <div class="stat"><b>24/7</b><span>Keep Learning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-title reveal"><div class="kicker">What You'll Get</div><h2>Build skills that <span class="green">matter.</span></h2><p>Simple explanations, practical learning and technology topics for curious minds.</p></div>
+      <div class="cards">
+        <article class="card reveal"><div class="icon">&lt;/&gt;</div><h3>In-Demand Skills</h3><p>Learn useful technology skills from fundamentals to advanced concepts.</p></article>
+        <article class="card reveal" id="web"><div class="icon">⌁</div><h3>Web Development</h3><p>HTML, CSS and JavaScript with responsive website building, step by step.</p></article>
+        <article class="card reveal"><div class="icon">✦</div><h3>Always New</h3><p>New skills, tools and technologies will keep being added to the journey.</p></article>
+        <article class="card reveal" id="about"><div class="icon">◉</div><h3>Community</h3><p>A technology-learning space where you can learn, practice and grow.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="container">
+      <div class="section-title reveal"><div class="kicker">Our Learning Roadmap</div><h2>Step by step.</h2><p>Start with the basics and keep moving toward real-world technology skills.</p></div>
+      <div class="roadmap">
+        <div class="road-step reveal"><div class="road-icon">▣</div><div><b>01 · Basics</b><p>Computer & Internet foundations</p></div></div>
+        <div class="road-step reveal"><div class="road-icon">&lt;/&gt;</div><div><b>02 · Programming</b><p>Logic, coding and problem solving</p></div></div>
+        <div class="road-step reveal"><div class="road-icon">◎</div><div><b>03 · Web Development</b><p>HTML, CSS, JavaScript & responsive design</p></div></div>
+        <div class="road-step reveal"><div class="road-icon">▤</div><div><b>04 · Backend</b><p>Databases, APIs and server concepts</p></div></div>
+        <div class="road-step reveal"><div class="road-icon">☁</div><div><b>05 · Advanced</b><p>Git, projects and modern tools</p></div></div>
+        <div class="road-step reveal"><div class="road-icon">♛</div><div><b>06 · Expert</b><p>Build, deploy and grow your career</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="container">
+      <div class="section-title reveal"><div class="kicker">Coming Forward</div><h2>What's <span class="green">Next?</span></h2><p>More technology topics will be introduced as Tech World grows.</p></div>
+      <div class="next-grid">
+        <div class="next-card reveal"><div class="mini">◈</div><b>Artificial Intelligence</b><span>Explore AI tools and the future of technology.</span></div>
+        <div class="next-card reveal"><div class="mini">⬡</div><b>Cyber Security</b><span>Learn security concepts and digital awareness.</span></div>
+        <div class="next-card reveal"><div class="mini">▣</div><b>Mobile Development</b><span>Discover modern mobile app development.</span></div>
+        <div class="next-card reveal"><div class="mini">☁</div><b>Cloud Computing</b><span>Understand cloud services and deployment.</span></div>
+        <div class="next-card reveal"><div class="mini">✧</div><b>And Much More</b><span>Stay connected for new topics.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="kicker">Join the Journey</div>
+        <h2>Ready to start your <span class="green">tech journey?</span></h2>
+        <p>Join the Tech World WhatsApp channel and keep learning with us.</p>
+        <a class="btn primary" href="https://whatsapp.com/channel/0029VbCwxXaDp2Q5aOIMEk2z" target="_blank" rel="noopener">Join Tech World WhatsApp Channel ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong class="green">TECH WORLD</strong> · Learn · Build · Grow</div>
+    <div>© 2026 Tech World. Keep learning. Keep growing. 💚</div>
+  </div>
+</footer>
+
+<script>
+const menu=document.getElementById("menu");
+const nav=document.getElementById("navLinks");
+menu.addEventListener("click",()=>nav.classList.toggle("open"));
+
+document.querySelectorAll(".nav-links a").forEach(a=>{
+  a.addEventListener("click",()=>nav.classList.remove("open"));
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add("show");
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
